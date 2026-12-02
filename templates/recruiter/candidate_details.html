@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Candidate Details{% endblock %}
+{% block content %}<section class="page-head"><p class="eyebrow">CANDIDATE</p><h1>{{ candidate.name }}</h1><p>{{ candidate.email }} · {{ candidate.location or 'Location not provided' }}</p></section>
+<div class="two-col"><div class="panel"><h2>Profile</h2><p><strong>Phone:</strong> {{ candidate.phone or '—' }}</p><p><strong>Education:</strong> {{ candidate.education or '—' }}</p><p><strong>Experience:</strong> {{ candidate.experience or '—' }}</p><p>{{ candidate.bio or 'No bio provided.' }}</p></div>
+<div class="panel"><h2>Skills</h2><div class="chips">{% for s in skills %}<span>{{ s }}</span>{% else %}<span>No skills found</span>{% endfor %}</div>{% if resume %}<a class="btn primary" href="{{ url_for('uploaded_resume', filename=resume.file_path) }}">View Resume</a>{% endif %}</div></div>{% endblock %}

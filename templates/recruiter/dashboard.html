@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Recruiter Dashboard{% endblock %}
+{% block content %}
+<div class="dashboard">
+  <aside class="sidebar"><p class="eyebrow">RECRUITER</p><h2>Recruiter</h2><a class="quick" href="{{ url_for("post_job") }}"><strong>Post Job</strong><span>Create a new opportunity</span></a><a class="quick" href="{{ url_for("manage_jobs") }}"><strong>Manage Jobs</strong><span>Edit or remove your jobs</span></a><a class="quick" href="{{ url_for("recruiter_applications") }}"><strong>Applications</strong><span>Review candidates</span></a><a class="quick" href="{{ url_for("recruiter_profile") }}"><strong>Profile</strong><span>Company information</span></a></aside>
+  <section class="dash-main"><div class="dash-title"><div><p class="eyebrow">OVERVIEW</p><h1>Hello, {{ current_user.get('name') }}</h1></div></div>
+    <div class="stats"><div class="stat"><span>Total Jobs</span><strong>{{ total_jobs }}</strong><small>Jobs posted</small></div><div class="stat"><span>Active Jobs</span><strong>{{ active_jobs }}</strong><small>Currently active</small></div><div class="stat"><span>Applications</span><strong>{{ applications }}</strong><small>Received</small></div><div class="stat"><span>Shortlisted</span><strong>{{ shortlisted }}</strong><small>Candidates</small></div></div>
+    <div class="panel"><h2>Quick access</h2><div class="quick-grid"><a class="quick" href="{{ url_for("post_job") }}"><strong>Post Job</strong><span>Create a new opportunity</span></a><a class="quick" href="{{ url_for("manage_jobs") }}"><strong>Manage Jobs</strong><span>Edit or remove your jobs</span></a><a class="quick" href="{{ url_for("recruiter_applications") }}"><strong>Applications</strong><span>Review candidates</span></a><a class="quick" href="{{ url_for("recruiter_profile") }}"><strong>Profile</strong><span>Company information</span></a></div></div>
+  </section>
+</div>
+{% endblock %}

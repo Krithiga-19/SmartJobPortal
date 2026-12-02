@@ -1,0 +1,550 @@
+{% extends "base.html" %}
+
+{% block title %}Candidate Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    <!-- =====================================================
+         SIDEBAR
+         ===================================================== -->
+    <aside class="sidebar">
+
+        <p class="eyebrow">CANDIDATE</p>
+
+        <h2>My Career</h2>
+
+        <a class="quick" href="{{ url_for('candidate_profile') }}">
+            <strong>👤 Profile</strong>
+            <span>Update your details</span>
+        </a>
+
+        <a class="quick" href="{{ url_for('upload_resume') }}">
+            <strong>📄 Resume</strong>
+            <span>Upload & analyze</span>
+        </a>
+
+        <a class="quick" href="{{ url_for('recommended_jobs') }}">
+            <strong>💼 Recommended Jobs</strong>
+            <span>Find matching opportunities</span>
+        </a>
+
+        <a class="quick" href="{{ url_for('candidate_applications') }}">
+            <strong>📋 Applications</strong>
+            <span>Track application status</span>
+        </a>
+
+        <div style="height:20px;"></div>
+
+        <p class="eyebrow">QUICK ACTIONS</p>
+
+        <a class="btn primary full" href="{{ url_for('upload_resume') }}">
+            Analyze Resume →
+        </a>
+
+    </aside>
+
+
+    <!-- =====================================================
+         MAIN DASHBOARD
+         ===================================================== -->
+    <section class="dash-main">
+
+        <!-- Welcome -->
+        <div class="dash-title">
+
+            <p class="eyebrow">CANDIDATE DASHBOARD</p>
+
+            <h1>
+                Hello, {{ current_user.get('name') }} 👋
+            </h1>
+
+            <p class="muted">
+                Manage your profile, analyze your skills and discover
+                job opportunities that match your qualifications.
+            </p>
+
+        </div>
+
+
+        <!-- =================================================
+             STATISTICS
+             ================================================= -->
+        <div class="stats">
+
+            <div class="stat">
+                <span>Resume</span>
+
+                <strong>
+                    {% if resume %}
+                        ✓ Uploaded
+                    {% else %}
+                        —
+                    {% endif %}
+                </strong>
+
+                <small>
+                    {% if resume %}
+                        Ready for analysis
+                    {% else %}
+                        Upload your resume
+                    {% endif %}
+                </small>
+            </div>
+
+
+            <div class="stat">
+                <span>Skills Identified</span>
+
+                <strong>{{ skill_count }}</strong>
+
+                <small>
+                    Skills extracted from profile
+                </small>
+            </div>
+
+
+            <div class="stat">
+                <span>Recommended Jobs</span>
+
+                <strong>{{ job_count }}</strong>
+
+                <small>
+                    Matching opportunities
+                </small>
+            </div>
+
+
+            <div class="stat">
+                <span>Applications</span>
+
+                <strong>{{ application_count }}</strong>
+
+                <small>
+                    Applications submitted
+                </small>
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             RESUME STATUS
+             ================================================= -->
+        <div class="panel">
+
+            <div class="panel-title-row">
+
+                <div class="section-icon">
+                    📄
+                </div>
+
+                <div>
+                    <h2>Resume & Profile Readiness</h2>
+
+                    <p class="panel-description">
+                        Keep your resume and profile updated to improve
+                        job matching accuracy.
+                    </p>
+                </div>
+
+            </div>
+
+
+            {% if resume %}
+
+                <div class="match-status" style="margin-top:20px;">
+                    <span class="status-dot"></span>
+                    Resume uploaded successfully and ready for analysis.
+                </div>
+
+                <div class="actions" style="margin-top:18px;">
+
+                    <a class="btn primary"
+                       href="{{ url_for('resume_analysis') }}">
+                        Analyze Resume
+                    </a>
+
+                    <a class="btn secondary"
+                       href="{{ url_for('candidate_profile') }}">
+                        Update Profile
+                    </a>
+
+                </div>
+
+            {% else %}
+
+                <div class="match-status"
+                     style="margin-top:20px;background:var(--warning-bg);color:var(--warning);">
+
+                    <span class="status-dot"></span>
+
+                    Upload your resume to unlock skill analysis
+                    and personalized job recommendations.
+
+                </div>
+
+                <div class="actions" style="margin-top:18px;">
+
+                    <a class="btn primary"
+                       href="{{ url_for('upload_resume') }}">
+                        Upload Resume →
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- =================================================
+             TWO COLUMN SECTION
+             ================================================= -->
+        <div class="two-col">
+
+
+            <!-- Recommended Jobs -->
+            <div class="panel">
+
+                <div class="panel-title-row">
+
+                    <div class="section-icon">
+                        💼
+                    </div>
+
+                    <div>
+                        <h2>Recommended Jobs</h2>
+
+                        <p class="panel-description">
+                            Jobs selected based on your skills and education.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                {% for job in jobs %}
+
+                    <div class="job-row">
+
+                        <div>
+
+                            <strong>
+                                {{ job.title }}
+                            </strong>
+
+                            <span>
+                                {{ job.company }} · {{ job.location }}
+                            </span>
+
+                        </div>
+
+
+                        <b style="color:var(--primary);">
+                            {{ job.match_score }}%
+                        </b>
+
+
+                        <a class="btn small"
+                           href="{{ url_for('job_details', job_id=job.id) }}">
+                            View
+                        </a>
+
+                    </div>
+
+                {% else %}
+
+                    <div class="empty-state">
+
+                        <div class="empty-icon">
+                            💼
+                        </div>
+
+                        <h3>No recommendations yet</h3>
+
+                        <p class="muted">
+                            Upload your resume to receive personalized
+                            job recommendations.
+                        </p>
+
+                        <br>
+
+                        <a class="btn primary"
+                           href="{{ url_for('upload_resume') }}">
+                            Upload Resume
+                        </a>
+
+                    </div>
+
+                {% endfor %}
+
+
+                {% if jobs %}
+
+                    <div style="margin-top:18px;">
+
+                        <a class="btn secondary full"
+                           href="{{ url_for('recommended_jobs') }}">
+                            View All Recommended Jobs →
+                        </a>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+
+            <!-- Application Status -->
+            <div class="panel">
+
+                <div class="panel-title-row">
+
+                    <div class="section-icon">
+                        📋
+                    </div>
+
+                    <div>
+
+                        <h2>Application Status</h2>
+
+                        <p class="panel-description">
+                            Track your recent job applications.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                {% for a in applications %}
+
+                    <div class="job-row">
+
+                        <div>
+
+                            <strong>
+                                {{ a.title }}
+                            </strong>
+
+                            <span>
+                                {{ a.company }}
+                            </span>
+
+                        </div>
+
+
+                        <span class="badge">
+                            {{ a.status }}
+                        </span>
+
+                    </div>
+
+                {% else %}
+
+                    <div class="empty-state">
+
+                        <div class="empty-icon">
+                            📋
+                        </div>
+
+                        <h3>No applications yet</h3>
+
+                        <p class="muted">
+                            Explore recommended jobs and apply to
+                            suitable opportunities.
+                        </p>
+
+                        <br>
+
+                        <a class="btn primary"
+                           href="{{ url_for('recommended_jobs') }}">
+                            Explore Jobs →
+                        </a>
+
+                    </div>
+
+                {% endfor %}
+
+
+                {% if applications %}
+
+                    <div style="margin-top:18px;">
+
+                        <a class="btn secondary full"
+                           href="{{ url_for('candidate_applications') }}">
+                            View All Applications →
+                        </a>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             HOW MATCHING WORKS
+             ================================================= -->
+        <div class="panel">
+
+            <div class="panel-title-row">
+
+                <div class="section-icon">
+                    ✨
+                </div>
+
+                <div>
+
+                    <h2>How Your Job Matching Works</h2>
+
+                    <p class="panel-description">
+                        SmartJobPortal considers both technical skills
+                        and educational qualifications.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="stats" style="margin-bottom:0;">
+
+                <div class="stat">
+
+                    <span>Skills Weight</span>
+
+                    <strong>70%</strong>
+
+                    <small>
+                        Based on required and matched skills
+                    </small>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <span>Education Weight</span>
+
+                    <strong>30%</strong>
+
+                    <small>
+                        Based on job qualification requirements
+                    </small>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <span>Matching</span>
+
+                    <strong>Smart</strong>
+
+                    <small>
+                        Compares your profile with each job
+                    </small>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <span>Recommendations</span>
+
+                    <strong>Personalized</strong>
+
+                    <small>
+                        Higher matches appear first
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             QUICK ACTIONS
+             ================================================= -->
+        <div class="panel">
+
+            <div class="section-head"
+                 style="text-align:left;margin-bottom:20px;">
+
+                <p class="eyebrow">
+                    QUICK ACCESS
+                </p>
+
+                <h2>
+                    Continue Your Career Journey
+                </h2>
+
+            </div>
+
+
+            <div class="quick-grid">
+
+                <a class="quick"
+                   href="{{ url_for('candidate_profile') }}">
+
+                    <strong>👤 My Profile</strong>
+
+                    <span>
+                        Update education and personal details
+                    </span>
+
+                </a>
+
+
+                <a class="quick"
+                   href="{{ url_for('upload_resume') }}">
+
+                    <strong>📄 Resume Analysis</strong>
+
+                    <span>
+                        Extract and analyze your skills
+                    </span>
+
+                </a>
+
+
+                <a class="quick"
+                   href="{{ url_for('recommended_jobs') }}">
+
+                    <strong>💼 Find Jobs</strong>
+
+                    <span>
+                        Explore personalized recommendations
+                    </span>
+
+                </a>
+
+
+                <a class="quick"
+                   href="{{ url_for('candidate_applications') }}">
+
+                    <strong>📋 My Applications</strong>
+
+                    <span>
+                        Monitor your application progress
+                    </span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}Users{% endblock %}
+{% block content %}<section class="page-head"><p class="eyebrow">ADMIN</p><h1>Users</h1></section><div class="panel table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Created</th></tr></thead><tbody>{% for u in users %}<tr><td>{{ u.name }}</td><td>{{ u.email }}</td><td><span class="badge">{{ u.role }}</span></td><td>{{ u.created_at.strftime('%Y-%m-%d') }}</td></tr>{% endfor %}</tbody></table></div>{% endblock %}

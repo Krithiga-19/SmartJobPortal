@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Post Job{% endblock %}
+{% block content %}<section class="page-head"><p class="eyebrow">RECRUITER</p><h1>Post a Job</h1></section><div class="panel form-card"><form method="post" class="form">
+<div class="form-grid"><label>Job Title<input name="title" required></label><label>Company<input name="company" required></label>
+<label>Location<input name="location" required></label><label>Job Type<input name="job_type" placeholder="Full Time" required></label>
+<label>Salary<input name="salary"></label><label>Experience<input name="experience"></label>
+<label>Education Required<input name="education_required" placeholder="B.Tech / B.E / M.Tech / MCA" required></label>
+<label>Deadline<input type="date" name="deadline"></label></div>
+<label>Required Skills <small>Comma-separated, e.g. Python, Flask, MySQL</small><input name="skills" required></label>
+<label>Description<textarea name="description" rows="7" required></textarea></label><button class="btn primary" type="submit">Publish Job</button></form></div>{% endblock %}

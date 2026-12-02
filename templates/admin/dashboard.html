@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="dashboard"><aside class="sidebar"><p class="eyebrow">ADMIN</p><h2>Administration</h2>
+<a class="quick" href="{{ url_for('admin_users') }}"><strong>Users</strong><span>Manage accounts</span></a>
+<a class="quick" href="{{ url_for('admin_jobs') }}"><strong>Jobs</strong><span>Review posted jobs</span></a></aside>
+<section class="dash-main"><p class="eyebrow">SYSTEM OVERVIEW</p><h1>Admin Dashboard</h1>
+<div class="stats">
+<div class="stat"><span>Total Users</span><strong>{{ stats.users }}</strong><small>All accounts</small></div>
+<div class="stat"><span>Candidates</span><strong>{{ stats.candidates }}</strong><small>Candidate accounts</small></div>
+<div class="stat"><span>Recruiters</span><strong>{{ stats.recruiters }}</strong><small>Recruiter accounts</small></div>
+<div class="stat"><span>Jobs</span><strong>{{ stats.jobs }}</strong><small>Posted jobs</small></div>
+<div class="stat"><span>Applications</span><strong>{{ stats.applications }}</strong><small>Submitted applications</small></div>
+</div></section></div>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Recruiter Profile{% endblock %}
+{% block content %}<section class="page-head"><p class="eyebrow">COMPANY PROFILE</p><h1>Recruiter Profile</h1></section><div class="panel form-card"><form method="post" class="form"><div class="form-grid">
+<label>Recruiter Name<input name="name" value="{{ user.name }}" required></label><label>Email<input value="{{ user.email }}" disabled></label>
+<label>Company Name<input name="company_name" value="{{ profile.company_name or '' }}"></label><label>Phone<input name="phone" value="{{ profile.phone or '' }}"></label>
+<label>Website<input name="website" value="{{ profile.website or '' }}"></label></div>
+<label>Company Description<textarea name="company_description" rows="5">{{ profile.company_description or '' }}</textarea></label>
+<button class="btn primary" type="submit">Save Profile</button></form></div>{% endblock %}

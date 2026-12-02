@@ -1,0 +1,428 @@
+{% extends "base.html" %}
+
+{% block title %}Resume Analysis{% endblock %}
+
+{% block content %}
+
+<section class="page-head resume-analysis-head">
+    <div>
+        <p class="eyebrow">RESUME ANALYSIS</p>
+
+        <h1>Resume Analysis</h1>
+
+        <p class="muted">
+            Your resume is analyzed to identify skills that are used for
+            job matching, recommendations, and skill-gap analysis.
+        </p>
+    </div>
+
+    <a class="btn secondary" href="{{ url_for('dashboard') }}">
+        ← Back to Dashboard
+    </a>
+</section>
+
+
+<div class="resume-analysis-wrap">
+
+    <!-- =====================================================
+         RESUME STATUS
+         ===================================================== -->
+
+    <section class="panel resume-status-panel">
+
+        <div class="resume-status-content">
+
+            <div class="resume-status-left">
+
+                <div class="resume-icon">
+                    📄
+                </div>
+
+                <div>
+
+                    <span class="meta-label">
+                        RESUME STATUS
+                    </span>
+
+                    <h2>
+                        {% if resume %}
+                            Analysis Completed
+                        {% else %}
+                            No Resume Uploaded
+                        {% endif %}
+                    </h2>
+
+                    <p class="muted">
+                        {% if resume %}
+                            Your resume has been successfully processed.
+                        {% else %}
+                            Upload a PDF or DOCX resume to start the analysis.
+                        {% endif %}
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            {% if resume %}
+
+            <div class="resume-ready-badge">
+                <span>✓</span>
+                Ready
+            </div>
+
+            {% else %}
+
+            <div class="resume-pending-badge">
+                Pending
+            </div>
+
+            {% endif %}
+
+        </div>
+
+
+        {% if resume %}
+
+        <div class="resume-file">
+
+            <span class="file-icon">📎</span>
+
+            <div>
+                <span class="file-label">
+                    Uploaded Resume
+                </span>
+
+                <strong>
+                    {{ resume.filename }}
+                </strong>
+            </div>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+
+
+    {% if resume %}
+
+    <!-- =====================================================
+         ANALYSIS SUMMARY
+         ===================================================== -->
+
+    <section class="resume-summary-grid">
+
+        <div class="panel resume-summary-card">
+
+            <div class="summary-card-icon">
+                🧠
+            </div>
+
+            <div>
+                <span class="summary-label">
+                    SKILLS IDENTIFIED
+                </span>
+
+                <strong class="summary-number">
+                    {{ skills|length }}
+                </strong>
+
+                <p class="muted">
+                    Skills extracted from your resume
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="panel resume-summary-card">
+
+            <div class="summary-card-icon success">
+                ✓
+            </div>
+
+            <div>
+                <span class="summary-label">
+                    ANALYSIS STATUS
+                </span>
+
+                <strong class="summary-status">
+                    Ready
+                </strong>
+
+                <p class="muted">
+                    Resume data is available for matching
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="panel resume-summary-card">
+
+            <div class="summary-card-icon">
+                🎯
+            </div>
+
+            <div>
+                <span class="summary-label">
+                    JOB MATCHING
+                </span>
+
+                <strong class="summary-status">
+                    Enabled
+                </strong>
+
+                <p class="muted">
+                    Skills can be compared with job requirements
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         EXTRACTED SKILLS
+         ===================================================== -->
+
+    <section class="panel extracted-skills-panel">
+
+        <div class="panel-title-row resume-title-row">
+
+            <div class="resume-section-title">
+
+                <div class="section-icon">
+                    ✓
+                </div>
+
+                <div>
+
+                    <p class="eyebrow">
+                        EXTRACTED INFORMATION
+                    </p>
+
+                    <h2>
+                        Skills Identified
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <span class="skills-count-badge">
+                {{ skills|length }} Skills
+            </span>
+
+        </div>
+
+
+        <p class="panel-description">
+            These skills were detected from your uploaded resume.
+            They are used by the recommendation engine to calculate
+            your suitability for available jobs.
+        </p>
+
+
+        <div class="chips resume-skill-chips">
+
+            {% for s in skills %}
+
+                <span class="resume-skill-chip">
+                    {{ s.name }}
+                </span>
+
+            {% else %}
+
+                <div class="no-extracted-skills">
+
+                    <div class="empty-icon">
+                        💡
+                    </div>
+
+                    <h3>
+                        No Skills Identified
+                    </h3>
+
+                    <p>
+                        The system could not identify skills from this resume.
+                        Try uploading a clearer or more detailed resume.
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         HOW ANALYSIS IS USED
+         ===================================================== -->
+
+    <section class="panel analysis-info-panel">
+
+        <div class="analysis-info-title">
+
+            <div class="section-icon">
+                ⚙
+            </div>
+
+            <div>
+
+                <p class="eyebrow">
+                    HOW IT WORKS
+                </p>
+
+                <h2>
+                    How Your Resume Data Is Used
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="analysis-flow">
+
+            <div class="analysis-step">
+
+                <div class="step-number">
+                    01
+                </div>
+
+                <div>
+                    <h3>Resume Processing</h3>
+
+                    <p>
+                        Text is extracted from your uploaded resume.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="analysis-step">
+
+                <div class="step-number">
+                    02
+                </div>
+
+                <div>
+                    <h3>Skill Extraction</h3>
+
+                    <p>
+                        Relevant technical and professional skills are identified.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="analysis-step">
+
+                <div class="step-number">
+                    03
+                </div>
+
+                <div>
+                    <h3>Job Matching</h3>
+
+                    <p>
+                        Your skills and education are compared with job requirements.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="analysis-step">
+
+                <div class="step-number">
+                    04
+                </div>
+
+                <div>
+                    <h3>Recommendations</h3>
+
+                    <p>
+                        Suitable jobs and skill-gap information are generated.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         ACTIONS
+         ===================================================== -->
+
+    <section class="resume-analysis-actions">
+
+        <a
+            class="btn primary"
+            href="{{ url_for('recommended_jobs') }}"
+        >
+            See Recommended Jobs →
+        </a>
+
+        <a
+            class="btn secondary"
+            href="{{ url_for('candidate_profile') }}"
+        >
+            Update Profile
+        </a>
+
+    </section>
+
+
+    {% else %}
+
+
+    <!-- =====================================================
+         NO RESUME STATE
+         ===================================================== -->
+
+    <section class="panel resume-empty-panel">
+
+        <div class="resume-empty-icon">
+            📄
+        </div>
+
+        <h2>
+            Upload Your Resume
+        </h2>
+
+        <p>
+            Upload your resume to automatically identify your skills
+            and use them for job recommendations and skill-gap analysis.
+        </p>
+
+        <a
+            class="btn primary"
+            href="{{ url_for('upload_resume') }}"
+        >
+            Upload Resume
+        </a>
+
+    </section>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

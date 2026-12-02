@@ -1,0 +1,275 @@
+{% extends "base.html" %}
+
+{% block title %}Learning Recommendations{% endblock %}
+
+{% block content %}
+
+<section class="page-head learning-head">
+
+    <div class="learning-title-area">
+        <p class="eyebrow">PERSONALIZED LEARNING</p>
+
+        <h1>Learning Recommendations</h1>
+
+        <p class="muted">
+            Improve your job readiness by learning the skills missing
+            from your recommended jobs.
+        </p>
+    </div>
+
+    <div class="learning-back-area">
+        <a href="{{ url_for('dashboard') }}" class="learning-dashboard-btn">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+</section>
+
+
+<!-- LEARNING SUMMARY -->
+
+<section class="learning-summary">
+
+    <div class="learning-summary-content">
+
+        <div class="learning-summary-icon">
+            🎯
+        </div>
+
+        <div>
+
+            <h2>Your Learning Path</h2>
+
+            {% if missing %}
+
+            <p>
+                We found
+                <strong>{{ missing|length }}</strong>
+                skill{% if missing|length != 1 %}s{% endif %}
+                that can improve your job matches.
+            </p>
+
+            {% else %}
+
+            <p>
+                Great job! No major learning gaps were detected
+                in your current job matches.
+            </p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MISSING SKILLS -->
+
+<section class="panel learning-gap-panel">
+
+    <div class="learning-section-title">
+
+        <div>
+
+            <p class="eyebrow">SKILL GAP</p>
+
+            <h2>Skills to Improve</h2>
+
+            <p class="muted">
+                These skills are currently missing from your profile.
+            </p>
+
+        </div>
+
+        {% if missing %}
+
+        <span class="skill-count">
+            {{ missing|length }}
+            Skill{% if missing|length != 1 %}s{% endif %}
+        </span>
+
+        {% endif %}
+
+    </div>
+
+
+    <div class="learning-skills">
+
+        {% for s in missing %}
+
+        <div class="learning-skill">
+
+            <span class="skill-icon">
+                ✦
+            </span>
+
+            <span>
+                {{ s }}
+            </span>
+
+        </div>
+
+        {% else %}
+
+        <div class="learning-empty">
+
+            <div class="learning-empty-icon">
+                ✓
+            </div>
+
+            <h3>
+                No Learning Gaps Detected
+            </h3>
+
+            <p class="muted">
+                Your current skills match the available
+                job requirements well.
+            </p>
+
+            <a
+                class="btn primary"
+                href="{{ url_for('recommended_jobs') }}"
+            >
+                Explore Recommended Jobs
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- LEARNING RESOURCES -->
+
+{% if resources %}
+
+<section class="learning-resources">
+
+    <div class="learning-section-title resources-title">
+
+        <div>
+
+            <p class="eyebrow">
+                RECOMMENDED RESOURCES
+            </p>
+
+            <h2>
+                Start Learning
+            </h2>
+
+            <p class="muted">
+                Explore resources that can help you close
+                your identified skill gaps.
+            </p>
+
+        </div>
+
+        <span class="resource-count">
+
+            {{ resources|length }}
+            Resource{% if resources|length != 1 %}s{% endif %}
+
+        </span>
+
+    </div>
+
+
+    <div class="resource-grid">
+
+        {% for r in resources %}
+
+        <article class="resource-card">
+
+            <div class="resource-card-top">
+
+                <div class="resource-icon">
+                    📚
+                </div>
+
+                <span class="resource-skill">
+                    {{ r.skill_name }}
+                </span>
+
+            </div>
+
+
+            <div class="resource-content">
+
+                <h3>
+                    {{ r.title }}
+                </h3>
+
+                <p>
+                    {{ r.description }}
+                </p>
+
+            </div>
+
+
+            <div class="resource-footer">
+
+                <span class="resource-type">
+                    Learning Resource
+                </span>
+
+                <a
+                    class="btn primary"
+                    href="{{ r.resource_url }}"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    Start Learning →
+                </a>
+
+            </div>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endif %}
+
+
+<!-- CAREER IMPROVEMENT -->
+
+<section class="learning-strategy">
+
+    <div class="learning-strategy-content">
+
+        <div class="strategy-icon">
+            💡
+        </div>
+
+        <div>
+
+            <p class="eyebrow">
+                CAREER IMPROVEMENT
+            </p>
+
+            <h2>
+                How to Use These Recommendations
+            </h2>
+
+            <p>
+                Focus first on the skills that appear most frequently
+                in your target jobs. After learning a skill, update
+                your profile and resume so that future job
+                recommendations can reflect your improved skill set.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,496 @@
+{% extends "base.html" %}
+
+{% block title %}{{ job.title }}{% endblock %}
+
+{% block content %}
+
+<!-- =====================================================
+     JOB HEADER
+===================================================== -->
+
+<section class="page-head job-details-head">
+
+    <div class="job-title-area">
+
+        <p class="eyebrow">
+            {{ job.company }}
+        </p>
+
+        <h1>
+            {{ job.title }}
+        </h1>
+
+        <p class="job-header-meta">
+            {{ job.location }}
+            ·
+            {{ job.job_type }}
+            ·
+            {{ job.experience or 'Experience not specified' }}
+        </p>
+
+    </div>
+
+
+    <!-- =================================================
+         BACK TO DASHBOARD
+    ================================================== -->
+
+    <div class="job-back-area">
+
+        <a
+            class="back-dashboard"
+            href="{{ url_for('dashboard') }}"
+        >
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     JOB DETAILS GRID
+===================================================== -->
+
+<div class="job-detail-grid">
+
+
+    <!-- =================================================
+         LEFT: JOB INFORMATION
+    ================================================== -->
+
+    <section class="panel job-detail-panel">
+
+        <p class="eyebrow">
+            JOB INFORMATION
+        </p>
+
+        <h2>
+            Job Description
+        </h2>
+
+        <p class="pre">
+            {{ job.description or 'Job description not available.' }}
+        </p>
+
+
+        <!-- =================================================
+             EDUCATION
+        ================================================== -->
+
+        <div class="detail-block">
+
+            <h3>
+                Education Required
+            </h3>
+
+            <div class="education-box">
+
+                <span class="meta-label">
+                    REQUIRED EDUCATION
+                </span>
+
+                <strong>
+                    {{ job.education_required or 'Not specified' }}
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             REQUIRED SKILLS
+        ================================================== -->
+
+        <div class="detail-block">
+
+            <h3>
+                Required Skills
+            </h3>
+
+            <div class="chips">
+
+                {% for s in (job.required_skills if job.required_skills is defined else []) %}
+
+                    <span>
+                        {{ s }}
+                    </span>
+
+                {% else %}
+
+                    <span>
+                        No required skills specified
+                    </span>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         RIGHT: PERSONALIZED MATCH
+    ================================================== -->
+
+    <section class="panel match-panel">
+
+        <p class="eyebrow">
+            PERSONALIZED SCORE
+        </p>
+
+        <h2 class="match-heading">
+            Your Job Match
+        </h2>
+
+
+        <!-- =================================================
+             MATCH SCORE
+        ================================================== -->
+
+        <div
+            class="match-ring"
+            data-score="{{ score|default(0) }}"
+        >
+
+            <div class="match-ring-inner">
+
+                <strong>
+                    {{ score|default(0) }}%
+                </strong>
+
+                <span>
+                    Match
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <p class="muted match-description">
+            Overall Job Match Score
+        </p>
+
+
+        <!-- =================================================
+             PROGRESS BAR
+        ================================================== -->
+
+        <div class="progress">
+
+            <span
+                data-progress-score="{{ score|default(0) }}"
+            ></span>
+
+        </div>
+
+
+        <!-- =================================================
+             SCORE BREAKDOWN
+        ================================================== -->
+
+        <div class="score-breakdown">
+
+            <div>
+
+                <span>
+                    Skills
+                </span>
+
+                <strong>
+                    {{ skill_score|default(0) }}%
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Education
+                </span>
+
+                <strong>
+                    {{ education_score|default(0) }}%
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             MATCHED SKILLS
+        ================================================== -->
+
+        <div class="match-skill-section">
+
+            <h3>
+                Matched Skills
+            </h3>
+
+            <div class="chips">
+
+                {% for s in matched %}
+
+                    <span>
+                        {{ s }}
+                    </span>
+
+                {% else %}
+
+                    <span>
+                        None
+                    </span>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             MISSING SKILLS
+        ================================================== -->
+
+        <div class="match-skill-section">
+
+            <h3>
+                Missing Skills
+            </h3>
+
+            <div class="chips missing">
+
+                {% for s in missing %}
+
+                    <span>
+                        {{ s }}
+                    </span>
+
+                {% else %}
+
+                    <span>
+                        None
+                    </span>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             APPLICATION
+        ================================================== -->
+
+        {% if applied %}
+
+            <div class="applied-message">
+
+                <span class="badge">
+                    ✓ Already Applied
+                </span>
+
+                <p class="muted">
+                    You have already submitted your application
+                    for this job.
+                </p>
+
+            </div>
+
+        {% else %}
+
+            <form
+                method="post"
+                action="{{ url_for('apply_job', job_id=job.id) }}"
+            >
+
+                <button
+                    class="btn primary full apply-btn"
+                    type="submit"
+                >
+                    Apply Now
+                </button>
+
+            </form>
+
+        {% endif %}
+
+
+        <!-- =================================================
+             SKILL GAP
+        ================================================== -->
+
+        <a
+            class="btn secondary full skill-gap-btn"
+            href="{{ url_for('skill_gap', job_id=job.id) }}"
+        >
+            View Skill Gap →
+        </a>
+
+    </section>
+
+</div>
+
+
+<!-- =====================================================
+     BACK TO DASHBOARD BUTTON CSS
+===================================================== -->
+
+<style>
+
+    /* =================================================
+       BACK BUTTON CONTAINER
+    ================================================== */
+
+    .job-back-area {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+    }
+
+
+    /* =================================================
+       BACK TO DASHBOARD BUTTON
+    ================================================== */
+
+    .back-dashboard {
+
+        display: inline-flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        width: 150px;
+
+        height: 50px;
+
+        box-sizing: border-box;
+
+        background: #ffffff;
+
+        border: 1px solid #d8deeb;
+
+        border-radius: 16px;
+
+        color: #4f6fe5;
+
+        text-decoration: none;
+
+        font-size: 14px;
+
+        font-weight: 600;
+
+        line-height: 1;
+
+        padding: 0 25px;
+
+        white-space: nowrap;
+
+        transition:
+            background 0.2s ease,
+            border-color 0.2s ease,
+            color 0.2s ease,
+            transform 0.2s ease;
+    }
+
+
+    /* =================================================
+       HOVER EFFECT
+    ================================================== */
+
+    .back-dashboard:hover {
+
+        background: #f8f9ff;
+
+        border-color: #4f6fe5;
+
+        color: #405fd0;
+
+        transform: translateY(-1px);
+    }
+
+
+    /* =================================================
+       TABLET
+    ================================================== */
+
+    @media (max-width: 900px) {
+
+        .back-dashboard {
+
+            width: 305px;
+
+            height: 73px;
+
+            font-size: 23px;
+
+            padding: 0 25px;
+        }
+    }
+
+
+    /* =================================================
+       MOBILE
+    ================================================== */
+
+    @media (max-width: 768px) {
+
+        .job-details-head {
+
+            gap: 20px;
+        }
+
+        .job-back-area {
+
+            width: 100%;
+
+            justify-content: flex-start;
+        }
+
+        .back-dashboard {
+
+            width: 305px;
+
+            height: 72px;
+
+            font-size: 23px;
+
+            padding: 0 25px;
+        }
+    }
+
+
+    /* =================================================
+       SMALL MOBILE
+    ================================================== */
+
+    @media (max-width: 480px) {
+
+        .back-dashboard {
+
+            width: 100%;
+
+            max-width: 305px;
+
+            height: 72px;
+
+            font-size: 23px;
+
+            padding: 0 20px;
+
+            border-radius: 16px;
+        }
+    }
+
+</style>
+
+{% endblock %}

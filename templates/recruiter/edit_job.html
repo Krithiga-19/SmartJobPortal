@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Edit Job{% endblock %}
+{% block content %}<section class="page-head"><p class="eyebrow">RECRUITER</p><h1>Edit Job</h1></section><div class="panel form-card"><form method="post" class="form">
+<div class="form-grid"><label>Job Title<input name="title" value="{{ job.title }}" required></label><label>Company<input name="company" value="{{ job.company }}" required></label>
+<label>Location<input name="location" value="{{ job.location }}" required></label><label>Job Type<input name="job_type" value="{{ job.job_type }}" required></label>
+<label>Salary<input name="salary" value="{{ job.salary or '' }}"></label><label>Experience<input name="experience" value="{{ job.experience or '' }}"></label>
+<label>Deadline<input type="date" name="deadline" value="{{ job.deadline }}"></label><label>Active<select name="is_active"><option value="1" {% if job.is_active %}selected{% endif %}>Yes</option><option value="0" {% if not job.is_active %}selected{% endif %}>No</option></select></label></div>
+<label>Required Skills<input name="skills" value="{{ skills|join(', ') }}"></label><label>Description<textarea name="description" rows="7" required>{{ job.description }}</textarea></label>
+<button class="btn primary" type="submit">Save Changes</button></form></div>{% endblock %}

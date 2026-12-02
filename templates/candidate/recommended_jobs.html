@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Recommended Jobs{% endblock %}
+{% block content %}
+<section class="page-head recommendation-head">
+  <div>
+    <p class="eyebrow">SMART RECOMMENDATIONS</p>
+    <h1>Recommended Jobs</h1>
+    <p>Jobs are ranked using your skills and educational qualification to show the most relevant opportunities first.</p>
+  </div>
+  <div class="recommendation-info">
+    <span>Matching method</span>
+    <strong>Skills 70% + Education 30%</strong>
+  </div>
+</section>
+
+<div class="job-list modern-job-list">
+{% for job in jobs %}
+  <article class="panel job-card modern-job-card">
+    <div class="job-main">
+      <div class="job-topline">
+        <span class="badge job-type">{{ job.job_type }}</span>
+        {% if job.match_score >= 80 %}<span class="smart-label">✦ Strong Match</span>
+        {% elif job.match_score >= 60 %}<span class="smart-label">✦ Good Match</span>
+        {% else %}<span class="smart-label">✦ Explore & Improve</span>{% endif %}
+      </div>
+      <h2>{{ job.title }}</h2>
+      <p class="company-line"><strong>{{ job.company }}</strong> · {{ job.location }}</p>
+      <div class="job-meta">
+        <span>💼 {{ job.job_type }}</span>
+        <span>📍 {{ job.location }}</span>
+        {% if job.experience %}<span>◷ {{ job.experience }}</span>{% endif %}
+      </div>
+      <div class="education-box">
+        <span class="meta-label">Education Required</span>
+        <strong>{{ job.education_required or 'Not specified' }}</strong>
+      </div>
+      <div class="required-section">
+        <span class="meta-label">Required Skills</span>
+        <div class="chips job-chips">
+          {% for s in job.required_skills %}<span>{{ s }}</span>{% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div class="match modern-match">
+    <div class="match-ring" data-score="{{ job.match_score }}">
+        <div class="match-ring-inner">
+            <strong>{{ job.match_score }}%</strong>
+            <span>Match</span>
+        </div>
+    </div>
+
+    <div class="score-breakdown">
+        <div>
+            <span>Skills</span>
+            <strong>{{ job.skill_score }}%</strong>
+        </div>
+        <div>
+            <span>Education</span>
+            <strong>{{ job.education_score }}%</strong>
+        </div>
+    </div>
+
+    <a class="btn primary full match-btn"
+       href="{{ url_for('job_details', job_id=job.id) }}">
+        View Job Details →
+    </a>
+</div>
+  </article>
+{% else %}
+  <div class="panel empty-state">
+    <div class="empty-icon">🔎</div>
+    <h2>No recommended jobs yet</h2>
+    <p>Complete your profile and upload your resume to receive personalized job recommendations.</p>
+  </div>
+{% endfor %}
+</div>
+{% endblock %}

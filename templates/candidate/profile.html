@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+
+{% block title %}Candidate Profile{% endblock %}
+
+{% block content %}
+
+<section class="page-head profile-head">
+    <div>
+        <p class="eyebrow">PROFILE</p>
+        <h1>My Profile</h1>
+        <p class="muted">
+            Manage your personal information, education, experience, and professional details.
+        </p>
+    </div>
+
+    <a class="btn secondary" href="{{ url_for('dashboard') }}">
+        ← Back to Dashboard
+    </a>
+</section>
+
+
+<section class="profile-layout">
+
+    <!-- PROFILE FORM -->
+    <div class="panel profile-form-panel">
+
+        <div class="profile-section-title">
+            <div class="profile-icon">👤</div>
+            <div>
+                <h2>Personal Information</h2>
+                <p class="muted">
+                    Keep your profile information up to date.
+                </p>
+            </div>
+        </div>
+
+        <form method="post" class="form">
+
+            <div class="form-grid">
+
+                <label>
+                    Full Name
+                    <input
+                        type="text"
+                        name="name"
+                        value="{{ user.name }}"
+                        placeholder="Enter your full name"
+                        required
+                    >
+                </label>
+
+                <label>
+                    Email Address
+                    <input
+                        type="email"
+                        value="{{ user.email }}"
+                        disabled
+                    >
+                </label>
+
+                <label>
+                    Phone Number
+                    <input
+                        type="text"
+                        name="phone"
+                        value="{{ profile.phone or '' }}"
+                        placeholder="Enter your phone number"
+                    >
+                </label>
+
+                <label>
+                    Location
+                    <input
+                        type="text"
+                        name="location"
+                        value="{{ profile.location or '' }}"
+                        placeholder="City, State"
+                    >
+                </label>
+
+                <label>
+                    Education
+                    <input
+                        type="text"
+                        name="education"
+                        value="{{ profile.education or '' }}"
+                        placeholder="e.g. M.Tech Computer Science"
+                    >
+                </label>
+
+                <label>
+                    Experience
+                    <input
+                        type="text"
+                        name="experience"
+                        value="{{ profile.experience or '' }}"
+                        placeholder="e.g. Fresher / 2 Years"
+                    >
+                </label>
+
+            </div>
+
+            <label class="bio-field">
+                Professional Bio
+                <textarea
+                    name="bio"
+                    rows="6"
+                    placeholder="Write a short description about yourself, your skills, interests and career goals..."
+                >{{ profile.bio or '' }}</textarea>
+            </label>
+
+            <div class="profile-actions">
+                <button class="btn primary" type="submit">
+                    Save Profile
+                </button>
+
+                <a class="btn secondary" href="{{ url_for('dashboard') }}">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+    </div>
+
+
+    <!-- SKILLS -->
+    <aside class="panel skills-panel">
+
+        <div class="profile-section-title">
+            <div class="profile-icon">🧠</div>
+            <div>
+                <h2>Current Skills</h2>
+                <p class="muted">
+                    Skills extracted from your resume.
+                </p>
+            </div>
+        </div>
+
+        <div class="skills-summary">
+
+            <div class="skills-number">
+                {{ skills|length }}
+            </div>
+
+            <div>
+                <strong>Skills Detected</strong>
+                <p class="muted">
+                    These skills are used for job matching.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="chips profile-chips">
+
+            {% for s in skills %}
+
+                <span class="skill-chip">
+                    {{ s.name }}
+                </span>
+
+            {% else %}
+
+                <div class="no-skills">
+                    <div class="empty-icon">💡</div>
+
+                    <h3>No Skills Yet</h3>
+
+                    <p>
+                        Upload your resume to automatically extract your skills.
+                    </p>
+
+                    <a
+                        class="btn primary full"
+                        href="{{ url_for('upload_resume') }}"
+                    >
+                        Upload Resume
+                    </a>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </aside>
+
+</section>
+
+{% endblock %}

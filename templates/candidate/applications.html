@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}My Applications{% endblock %}
+
+{% block content %}
+
+<section class="page-head applications-head">
+    <div>
+        <p class="eyebrow">APPLICATION TRACKING</p>
+        <h1>My Applications</h1>
+        <p class="muted">
+            Track the jobs you have applied for and monitor your application status.
+        </p>
+    </div>
+
+    <a class="btn primary" href="{{ url_for('recommended_jobs') }}">
+        Find More Jobs
+    </a>
+</section>
+
+
+<section class="panel applications-panel">
+
+    <div class="panel-title-row">
+        <div>
+            <h2>Application History</h2>
+            <p class="muted">Your submitted job applications</p>
+        </div>
+
+        <span class="application-count">
+            {{ applications|length }} Application{% if applications|length != 1 %}s{% endif %}
+        </span>
+    </div>
+
+
+    {% if applications %}
+
+    <div class="table-wrap">
+        <table class="applications-table">
+            <thead>
+                <tr>
+                    <th>Job</th>
+                    <th>Company</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Applied Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for a in applications %}
+                <tr>
+
+                    <td>
+                        <strong>{{ a.title }}</strong>
+                    </td>
+
+                    <td>
+                        {{ a.company }}
+                    </td>
+
+                    <td>
+                        <span class="location-text">
+                            📍 {{ a.location }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="status-badge status-{{ a.status|lower|replace(' ', '-') }}">
+                            {{ a.status }}
+                        </span>
+                    </td>
+
+                    <td>
+                        {% if a.applied_at %}
+                            {{ a.applied_at.strftime('%d %b %Y') }}
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% else %}
+
+    <div class="application-empty">
+        <div class="empty-icon">📄</div>
+
+        <h3>No Applications Yet</h3>
+
+        <p class="muted">
+            You haven't applied for any jobs yet.
+            Explore recommended jobs and submit your first application.
+        </p>
+
+        <a class="btn primary" href="{{ url_for('recommended_jobs') }}">
+            Browse Recommended Jobs
+        </a>
+    </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

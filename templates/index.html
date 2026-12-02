@@ -1,0 +1,327 @@
+{% extends "base.html" %}
+{% block title %}Smart Job Portal{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO SECTION ================= -->
+<section class="hero">
+
+    <div class="hero-content">
+
+        <p class="eyebrow">AI-POWERED CAREER MATCHING</p>
+
+        <h1>
+            Find the right job.
+            <span>Build the right skills.</span>
+        </h1>
+
+        <p class="hero-text">
+            Smart Job Portal analyzes your resume, identifies your skills,
+            compares them with job requirements, and recommends suitable
+            career opportunities.
+        </p>
+
+        <div class="actions">
+            <a class="btn primary" href="{{ url_for('register') }}">
+                Get Started →
+            </a>
+
+            <a class="btn secondary" href="{{ url_for('login') }}">
+                Login
+            </a>
+        </div>
+
+        <!-- Small highlights -->
+        <div class="hero-highlights">
+            <div>
+                <strong>✓</strong>
+                <span>Resume Analysis</span>
+            </div>
+
+            <div>
+                <strong>✓</strong>
+                <span>Skill Gap Analysis</span>
+            </div>
+
+            <div>
+                <strong>✓</strong>
+                <span>Smart Job Matching</span>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- ================= MATCH CARD ================= -->
+    <div class="hero-card">
+
+        <div class="hero-card-top">
+            <div>
+                <p class="meta-label">EXAMPLE JOB MATCH</p>
+                <h3>Data Analyst</h3>
+                <span>TechNova Solutions · Chennai</span>
+            </div>
+
+            <span class="smart-label">✦ Smart Match</span>
+        </div>
+
+        <div class="hero-score">
+            <div class="score">85%</div>
+
+            <div>
+                <strong>Excellent Match</strong>
+                <p>Your profile matches most requirements.</p>
+            </div>
+        </div>
+
+        <div class="progress">
+            <span style="width:85%"></span>
+        </div>
+
+        <div class="match-details">
+
+            <div>
+                <span>Skills</span>
+                <strong>80%</strong>
+            </div>
+
+            <div>
+                <span>Education</span>
+                <strong>100%</strong>
+            </div>
+
+            <div>
+                <span>Overall</span>
+                <strong>85%</strong>
+            </div>
+
+        </div>
+
+        <div class="mini-grid">
+            <span>✓ Python</span>
+            <span>✓ SQL</span>
+            <span>✓ Excel</span>
+            <span>✓ Power BI</span>
+            <span>⚠ Pandas</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="section">
+
+    <div class="section-head">
+
+        <p class="eyebrow">HOW IT WORKS</p>
+
+        <h2>
+            From your resume to the right opportunity
+        </h2>
+
+        <p>
+            Our system follows a simple process to understand your profile,
+            identify skill gaps and recommend relevant jobs.
+        </p>
+
+    </div>
+
+
+    <div class="feature-grid">
+
+        <div class="feature">
+
+            <div class="feature-icon">01</div>
+
+            <h3>Build Your Profile</h3>
+
+            <p>
+                Create your candidate profile and provide your educational
+                qualification and career information.
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">02</div>
+
+            <h3>Upload Resume</h3>
+
+            <p>
+                Upload your PDF or DOCX resume and allow the system to
+                extract useful information automatically.
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">03</div>
+
+            <h3>Analyze & Match</h3>
+
+            <p>
+                Extracted skills are compared with job requirements and
+                combined with education for the matching score.
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">04</div>
+
+            <h3>Improve & Apply</h3>
+
+            <p>
+                Identify missing skills, explore learning resources and
+                apply for jobs that match your profile.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FEATURES ================= -->
+<section class="section portal-features">
+
+    <div class="section-head">
+
+        <p class="eyebrow">SMART FEATURES</p>
+
+        <h2>Everything you need for better job matching</h2>
+
+    </div>
+
+
+    <div class="feature-grid feature-grid-3">
+
+        <div class="feature">
+
+            <span class="feature-symbol">⌕</span>
+
+            <h3>Resume Analysis</h3>
+
+            <p>
+                Extract relevant text and identify technical skills
+                from your uploaded resume.
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <span class="feature-symbol">✓</span>
+
+            <h3>Skill Gap Analysis</h3>
+
+            <p>
+                Understand which required skills you already have and
+                which skills you need to improve.
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <span class="feature-symbol">★</span>
+
+            <h3>Job Recommendations</h3>
+
+            <p>
+                Jobs are ranked using both skills and educational
+                qualification.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= MATCHING METHOD ================= -->
+<section class="section methodology">
+
+    <div class="methodology-card">
+
+        <div>
+
+            <p class="eyebrow">MATCHING METHOD</p>
+
+            <h2>
+                Skills + Education = Better Recommendations
+            </h2>
+
+            <p>
+                The recommendation system considers both technical skills
+                and educational qualification instead of relying only on
+                skill matching.
+            </p>
+
+        </div>
+
+
+        <div class="methodology-score">
+
+            <div>
+                <strong>70%</strong>
+                <span>Skills Match</span>
+            </div>
+
+            <div>
+                <strong>30%</strong>
+                <span>Education Match</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CALL TO ACTION ================= -->
+<section class="section cta-section">
+
+    <div class="cta-card">
+
+        <p class="eyebrow">START YOUR CAREER JOURNEY</p>
+
+        <h2>
+            Find opportunities that fit your profile.
+        </h2>
+
+        <p>
+            Create your profile, analyze your skills and discover
+            suitable job opportunities.
+        </p>
+
+        <div class="actions">
+
+            <a class="btn primary" href="{{ url_for('register') }}">
+                Create Account →
+            </a>
+
+            <a class="btn secondary" href="{{ url_for('login') }}">
+                Sign In
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Contact{% endblock %}
+
+{% block content %}
+
+<section class="page-head">
+
+  <p class="eyebrow">CONTACT</p>
+
+  <h1>Project Information</h1>
+
+  <p>
+    Learn more about the Smart Job Portal and its purpose,
+    technologies, and academic implementation.
+  </p>
+
+  <!-- Back to Dashboard - Top Right -->
+  {% if current_user.get('user_id') %}
+  <div class="back-dashboard-wrap">
+
+    <a href="{{ url_for('dashboard') }}" class="back-dashboard">
+      ← Back to Dashboard
+    </a>
+
+  </div>
+  {% endif %}
+
+</section>
+
+
+<section class="contact-grid">
+
+  <div class="info-card">
+
+    <h2>Smart Job Portal</h2>
+
+    <p>
+      An Intelligent Job Recommendation and Skill Gap Analysis
+      System using Natural Language Processing and Machine Learning.
+    </p>
+
+  </div>
+
+
+  <div class="info-card">
+
+    <h2>Project Purpose</h2>
+
+    <p>
+      The system helps candidates identify suitable job opportunities,
+      analyze skill gaps, and receive learning recommendations based
+      on their skills and educational qualification.
+    </p>
+
+  </div>
+
+
+  <div class="info-card">
+
+    <h2>Technology Used</h2>
+
+    <p>
+      Python, Flask, MySQL, HTML, CSS, JavaScript,
+      Natural Language Processing, and Machine Learning.
+    </p>
+
+  </div>
+
+
+  <div class="info-card">
+
+    <h2>Academic Project</h2>
+
+    <p>
+      This application is developed as part of an
+      M.Tech Computer Science academic project.
+      It is intended for educational and demonstration purposes.
+    </p>
+
+  </div>
+
+</section>
+
+{% endblock %}

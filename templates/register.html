@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Register{% endblock %}
+{% block content %}
+<div class="auth-shell"><div class="auth-card wide">
+  <p class="eyebrow">JOIN THE PORTAL</p><h1>Create account</h1>
+  <form method="post" class="form">
+    <div class="form-grid">
+      <label>Name<input name="name" required></label>
+      <label>Email<input type="email" name="email" required></label>
+      <label>Password<input id="regpass" type="password" name="password" required minlength="6"></label>
+      <label>Confirm Password<input id="confirm" type="password" name="confirm_password" required minlength="6"></label>
+    </div>
+    <label>Role<select name="role" required><option value="candidate">Candidate</option><option value="recruiter">Recruiter</option></select></label>
+    <button class="btn primary full" type="submit">Create Account</button>
+  </form>
+</div></div>
+{% endblock %}

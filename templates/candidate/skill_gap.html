@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Skill Gap Analysis{% endblock %}
+{% block content %}
+<section class="page-head skill-head">
+  <div>
+    <p class="eyebrow">PERSONALIZED ANALYSIS</p>
+    <h1>{{ job.title }}</h1>
+    <p>See how closely your current profile matches this job and identify the skills you should improve next.</p>
+  </div>
+  <div class="analysis-badge">AI-ASSISTED MATCH ANALYSIS</div>
+</section>
+
+<div class="skill-gap-wrap">
+  <section class="panel score-panel">
+    <div class="score-header">
+      <div>
+        <span class="meta-label">OVERALL JOB MATCH</span>
+        <div class="big-score">{{ score }}<small>%</small></div>
+        <p>Based on Skills <strong>70%</strong> + Education <strong>30%</strong></p>
+      </div>
+      <div class="score-summary">
+        <div class="score-item"><span>Skills Match</span><strong>{{ skill_score }}%</strong></div>
+        <div class="score-item"><span>Education Match</span><strong>{{ education_score }}%</strong></div>
+      </div>
+    </div>
+    <div class="progress large-progress" data-score="{{ score }}"><span></span></div>
+    <div class="match-status">
+      <span class="status-dot"></span>
+      {% if score >= 80 %}Strong match — you are well prepared for this role.
+      {% elif score >= 60 %}Good match — improve the missing skills to strengthen your profile.
+      {% else %}More preparation is recommended before applying.{% endif %}
+    </div>
+  </section>
+
+  <div class="gap-grid">
+    <section class="panel skill-panel matched-panel">
+      <div class="panel-title-row"><div class="section-icon">✓</div><div><p class="eyebrow">YOUR STRENGTHS</p><h2>Matched Skills</h2></div></div>
+      <p class="panel-description">Skills from your profile that match this job.</p>
+      <div class="chips skill-chips">{% for s in matched %}<span>{{ s }}</span>{% else %}<span>None</span>{% endfor %}</div>
+    </section>
+
+    <section class="panel skill-panel missing-panel">
+      <div class="panel-title-row"><div class="section-icon">!</div><div><p class="eyebrow">AREAS TO IMPROVE</p><h2>Missing Skills</h2></div></div>
+      <p class="panel-description">Skills required for this job that are not yet matched.</p>
+      <div class="chips skill-chips missing">{% for s in missing %}<span>{{ s }}</span>{% else %}<span>None</span>{% endfor %}</div>
+    </section>
+  </div>
+
+  <section class="panel education-check">
+    <div class="panel-title-row"><div class="section-icon">🎓</div><div><p class="eyebrow">QUALIFICATION CHECK</p><h2>Education Match</h2></div></div>
+    <p class="panel-description"><strong>Your education:</strong> {{ candidate_education or 'Not provided' }}</p>
+    <p class="panel-description"><strong>Required education:</strong> {{ job.education_required or 'Not specified' }}</p>
+    {% if education_score >= 80 %}<div class="match-status">✓ Education requirement is well matched.</div>
+    {% elif education_score > 0 %}<div class="match-status" style="background:#fff7df;color:#9a6700">! Education has a partial match. Check the job requirement before applying.</div>
+    {% else %}<div class="match-status" style="background:#fff0f1;color:#b32635">! Education requirement is not currently matched.</div>{% endif %}
+  </section>
+
+  {% if resources %}
+  <section class="panel learning-panel">
+    <div class="learning-heading">
+      <div><p class="eyebrow">NEXT STEP</p><h2>Learning Recommendations</h2><p>Build the missing skills and improve your job readiness.</p></div>
+      <span class="learning-count">{{ resources|length }} resource{% if resources|length != 1 %}s{% endif %}</span>
+    </div>
+    <div class="resource-list">
+      {% for r in resources %}
+      <div class="resource modern-resource">
+        <div class="resource-icon">↗</div>
+        <div class="resource-content"><strong>{{ r.title }}</strong><span>{{ r.description }}</span></div>
+        <a class="btn secondary learn-btn" href="{{ r.resource_url }}" target="_blank" rel="noopener">Learn →</a>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}
