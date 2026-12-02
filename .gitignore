@@ -1,0 +1,20 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+venv/
+.venv/
+
+# Secret files
+.env
+.env.*
+!.env.example
+
+# Uploaded resumes and documents
+uploads/
+
+# IDE settings
+.vscode/
+.idea/
